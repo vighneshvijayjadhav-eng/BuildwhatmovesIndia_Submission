@@ -22,11 +22,11 @@ export default function Step2Address({ data, update, next, prev }) {
           <div className="form-row">
             <div className="field">
               <label>City/District *</label>
-              <input type="text" name="permCity" value={data.permCity} onChange={handleChange} required data-guide-target="ll.permCity" />
+              <input type="text" name="permCity" value={data.permCity} onChange={handleChange} required data-guide-target="ll.permCity" pattern="[A-Za-z\s]+" title="Only letters and spaces allowed" minLength="2" />
             </div>
             <div className="field">
               <label>Pincode *</label>
-              <input type="text" name="permPin" value={data.permPin} onChange={handleChange} required data-guide-target="ll.permPin" />
+              <input type="text" name="permPin" value={data.permPin} onChange={handleChange} required data-guide-target="ll.permPin" pattern="[0-9]{6}" title="Pincode must be exactly 6 digits" maxLength="6" />
             </div>
           </div>
         </div>
@@ -47,11 +47,11 @@ export default function Step2Address({ data, update, next, prev }) {
           <div className="form-row">
             <div className="field">
               <label>City/District *</label>
-              <input type="text" name="presCity" value={data.sameAsPerm ? data.permCity : data.presCity} onChange={handleChange} required disabled={data.sameAsPerm} />
+              <input type="text" name="presCity" value={data.sameAsPerm ? data.permCity : data.presCity} onChange={handleChange} required disabled={data.sameAsPerm} pattern="[A-Za-z\s]+" title="Only letters and spaces allowed" minLength="2" />
             </div>
             <div className="field">
               <label>Pincode *</label>
-              <input type="text" name="presPin" value={data.sameAsPerm ? data.permPin : data.presPin} onChange={handleChange} required disabled={data.sameAsPerm} />
+              <input type="text" name="presPin" value={data.sameAsPerm ? data.permPin : data.presPin} onChange={handleChange} required disabled={data.sameAsPerm} pattern="[0-9]{6}" title="Pincode must be exactly 6 digits" maxLength="6" />
             </div>
           </div>
         </div>

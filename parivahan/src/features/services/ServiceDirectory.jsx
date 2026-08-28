@@ -33,11 +33,15 @@ export default function ServiceDirectory() {
             <p>{service.description}</p>
             <button
               className="text-link"
-              onClick={() =>
-                service.action === 'renew'
-                  ? navigate('/renew')
-                  : navigate(service.route)
-              }
+              onClick={() => {
+                if (service.action === 'renew') {
+                  navigate('/auth/ekyc?service=renew');
+                } else if (service.route === '/services/ll') {
+                  navigate('/auth/ekyc?service=ll');
+                } else {
+                  navigate(service.route);
+                }
+              }}
             >
               Open service <ArrowRight size={17} />
             </button>

@@ -239,9 +239,17 @@
 /* ===== Task-First Redesign Styles ===== */
 
 /* Search Hero */
-.search-hero { background: var(--navy); color: #fff; padding: 70px 0 90px; text-align: center; }
-.search-hero-content h1 { font-size: 42px; margin-bottom: 8px; letter-spacing: -0.04em; }
-.search-hero-content p { color: var(--blue-soft); font-size: 16px; margin-bottom: 40px; }
+.search-hero { 
+  background: linear-gradient(rgba(132, 27, 45, 0.85), rgba(220, 107, 34, 0.85)), url('../assets/images/hero_banner.jpg');
+  background-size: cover;
+  background-position: center;
+  color: #fff; 
+  padding: 100px 0 110px; 
+  text-align: center;
+  box-shadow: inset 0 -10px 20px -10px rgba(0,0,0,0.5);
+}
+.search-hero-content h1 { font-size: 48px; margin-bottom: 12px; letter-spacing: -0.04em; text-shadow: 0 2px 4px rgba(0,0,0,0.4); font-weight: 700; }
+.search-hero-content p { color: #f8d7da; font-size: 18px; margin-bottom: 40px; text-shadow: 0 1px 2px rgba(0,0,0,0.3); }
 .main-search-bar { position: relative; max-width: 680px; margin: 0 auto; box-shadow: var(--shadow-2xl); border-radius: 12px; }
 .main-search-bar svg { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); color: var(--blue); }
 .main-search-bar input { width: 100%; padding: 22px 22px 22px 56px; border: none; border-radius: 12px; font-size: 18px; font-weight: 500; color: var(--text); }
@@ -299,17 +307,17 @@
 /* Premium Receipt Mock */
 .confirmation-view { padding: 60px 0; text-align: center; max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 24px; }
 .confirmation-view h2 { font-size: 32px; color: var(--navy); letter-spacing: -0.03em; margin: 0; }
-.premium-receipt { background: #fff; width: 100%; text-align: left; margin: 20px 0; display: flex; flex-direction: column; border-radius: 12px; box-shadow: 0 10px 40px rgba(16,42,94,0.1); border: 1px solid #cbd6e6; overflow: hidden; }
-.premium-receipt-header { background: #f8fafc; padding: 24px 32px; border-bottom: 2px dashed #cbd6e6; display: flex; justify-content: space-between; align-items: center; }
-.premium-receipt-header > div:first-child h3 { margin: 0 0 4px 0; color: var(--navy); font-size: 20px; }
+.premium-receipt { background: var(--surface); width: 100%; text-align: left; margin: 20px 0; display: flex; flex-direction: column; border-radius: 12px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); overflow: hidden; }
+.premium-receipt-header { background: var(--warm-bg); padding: 24px 32px; border-bottom: 2px dashed var(--border); display: flex; justify-content: space-between; align-items: center; }
+.premium-receipt-header > div:first-child h3 { margin: 0 0 4px 0; color: var(--primary); font-size: 20px; font-weight: 700; }
 .premium-receipt-header > div:first-child p { margin: 0; color: var(--muted); font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; }
 .barcode-mock { display: flex; gap: 2px; height: 32px; align-items: center; }
-.barcode-mock span { background: var(--navy); height: 100%; display: inline-block; }
-.premium-receipt-body { padding: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px 40px; }
-.receipt-field { display: flex; flex-direction: column; gap: 4px; }
-.receipt-field label { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
-.receipt-field span { font-size: 15px; color: var(--text); font-weight: 600; }
+.barcode-mock span { background: var(--primary); height: 100%; display: inline-block; opacity: 0.8; }
+.premium-receipt-body { padding: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px 40px; background: var(--surface); }
+.receipt-field { display: flex; flex-direction: column; gap: 4px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+.receipt-field label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+.receipt-field span { font-size: 14px; color: var(--text-main); font-weight: 600; }
 .receipt-field.full-width { grid-column: 1 / -1; }
-.premium-receipt-footer { background: #f8fafc; padding: 20px 32px; border-top: 1px solid #cbd6e6; display: flex; justify-content: space-between; align-items: center; }
-.premium-receipt-footer strong { color: var(--success-text); font-size: 16px; display: flex; align-items: center; gap: 8px; }
+.premium-receipt-footer { background: var(--warm-bg); padding: 20px 32px; border-top: 1px dashed var(--border); display: flex; justify-content: space-between; align-items: center; }
+.premium-receipt-footer strong { color: var(--success-text); font-size: 16px; display: flex; align-items: center; gap: 8px; font-weight: 700; }
 

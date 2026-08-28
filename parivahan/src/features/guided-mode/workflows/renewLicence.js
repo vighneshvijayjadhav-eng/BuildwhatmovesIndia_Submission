@@ -33,10 +33,10 @@ export const renewLicenceWorkflow = {
       reason: 'Your age requires a medical certificate. Click Next to acknowledge this.',
     },
     {
-      id: 'upload-document-demo',
-      target: '[data-guide-target="renew.demoFile"]',
-      instruction: 'Select Demo Document',
-      reason: 'For this interactive demo, click here to simulate uploading an oversized file (820 KB).',
+      id: 'upload-document',
+      target: '[data-guide-target="renew.documentUpload"]',
+      instruction: 'Upload a large Document',
+      reason: 'Click to upload a real file. If it\'s larger than 500KB, you\'ll see our local compression engine in action.',
     },
     {
       id: 'compress-document',

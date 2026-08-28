@@ -1,11 +1,19 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import { Compass, ClipboardText, Timer, CaretRight, X } from '@phosphor-icons/react';
 import { useGuidedMode } from './GuidedModeProvider.jsx';
+import { useApplication } from '../../app/providers/ApplicationProvider.jsx';
 
 export default function GuidedModeLauncher() {
   const { active, panelOpen, openPanel, closePanel, startTask, stopGuide } = useGuidedMode();
   const navigate = useNavigate();
+  const location = useLocation();
+  const { app } = useApplication();
+
+  // Hide only on the initial state selection screen
+  if (location.pathname === '/' && !app.state) {
+    return null;
+  }
 
   const handleStartRenewal = () => {
     startTask('renew-licence');
@@ -40,7 +48,7 @@ export default function GuidedModeLauncher() {
         <p>Choose a task. We will point to the next action on the real page, then wait for you to decide and act.</p>
         
         <div style={{ maxHeight: '45vh', overflowY: 'auto', paddingRight: '8px', marginBottom: '8px' }}>
-          <button className="guide-choice" onClick={() => { startTask('applyLL'); navigate('/services/ll'); }}>
+          <button className="guide-choice" onClick={() => { startTask('applyLL'); navigate('/auth/ekyc?service=ll'); }}>
             <ClipboardText size={20} />
             <span>
               <strong>Apply for Learner's Licence</strong>

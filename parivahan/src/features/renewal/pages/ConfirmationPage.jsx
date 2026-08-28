@@ -50,13 +50,16 @@ export default function ConfirmationPage() {
           <span style={{ color: 'var(--muted)', fontSize: '13px', fontWeight: 600 }}>{submittedDate}</span>
         </div>
       </div>
-      <div className="form-actions">
-        <Button onClick={() => navigate('/status')} data-guide-target="renew.confirmationNext">
-          Track application <ArrowRight size={19} />
+      <div className="form-actions" style={{ justifyContent: 'center', gap: '16px' }}>
+        <Button onClick={() => navigate('/')} data-guide-target="renew.confirmationNext">
+          Return to Home <ArrowRight size={19} />
         </Button>
         <Button variant="secondary" onClick={() => window.print()}>
           Print mock receipt
         </Button>
+      </div>
+      <div style={{ textAlign: 'center', marginTop: '10px' }}>
+        <button className="text-link" onClick={() => navigate('/status')} style={{ color: 'var(--primary)', fontWeight: '600' }}>Optional: Track Application Status</button>
       </div>
     </div>
   );

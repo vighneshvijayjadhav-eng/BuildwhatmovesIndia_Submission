@@ -4,6 +4,7 @@ import Home from '../pages/Home.jsx';
 import ServiceDirectory from '../features/services/ServiceDirectory.jsx';
 import ServicePreview from '../features/services/ServicePreview.jsx';
 import LLWizard from '../features/services/ll/LLWizard.jsx';
+import EkycAuth from '../features/auth/EkycAuth.jsx';
 import RenewalLayout from '../features/renewal/pages/RenewalLayout.jsx';
 import VerifyPage from '../features/renewal/pages/VerifyPage.jsx';
 import DetailsPage from '../features/renewal/pages/DetailsPage.jsx';
@@ -24,6 +25,7 @@ export const router = createBrowserRouter([
     children: [
       { index: true, element: <Home /> },
       { path: 'services', element: <ServiceDirectory /> },
+      { path: 'auth/ekyc', element: <EkycAuth /> },
       { path: 'services/ll', element: <LLWizard /> },
       { path: 'services/:serviceId', element: <ServicePreview /> },
       {

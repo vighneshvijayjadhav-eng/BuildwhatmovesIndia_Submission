@@ -3,6 +3,26 @@ export const applyLLWorkflow = {
   title: 'Apply for Learner Licence',
   steps: [
     {
+      target: '[data-guide-target="auth.aadhaar"]',
+      instruction: 'Enter Aadhaar Number',
+      reason: 'Your 12-digit Aadhaar number is required for identity verification.'
+    },
+    {
+      target: '[data-guide-target="auth.sendOtp"]',
+      instruction: 'Request OTP',
+      reason: 'Click here to send an OTP to your registered mobile number.'
+    },
+    {
+      target: '[data-guide-target="auth.otp"]',
+      instruction: 'Enter OTP',
+      reason: 'Type the 6-digit code received on your phone.'
+    },
+    {
+      target: '[data-guide-target="auth.verify"]',
+      instruction: 'Verify and Proceed',
+      reason: 'Authenticate your identity and continue to the application.'
+    },
+    {
       target: '[data-guide-target="ll.state"]',
       instruction: 'Select your State',
       reason: 'We use this to find your nearest RTO.'
@@ -26,6 +46,21 @@ export const applyLLWorkflow = {
       target: '[data-guide-target="ll.dob"]',
       instruction: 'Enter Date of Birth',
       reason: 'You must be at least 18 years old for most vehicle classes.'
+    },
+    {
+      target: '[data-guide-target="ll.fatherName"]',
+      instruction: 'Enter Father\'s Name',
+      reason: 'Required for official applicant records.'
+    },
+    {
+      target: '[data-guide-target="ll.motherName"]',
+      instruction: 'Enter Mother\'s Name',
+      reason: 'Additional demographic record (optional but recommended).'
+    },
+    {
+      target: '[data-guide-target="ll.identMark"]',
+      instruction: 'Enter Identification Mark',
+      reason: 'Visible mark for physical identification.'
     },
     {
       target: '[data-guide-target="ll.gender"]',
@@ -98,9 +133,29 @@ export const applyLLWorkflow = {
       reason: 'Click Upload to attach your Aadhaar or Voter ID.'
     },
     {
-      target: '[data-guide-target="ll.submit"]',
-      instruction: 'Submit Application',
-      reason: 'Click here to finalize your form.'
+      target: '[data-guide-target="ll.docPhoto"]',
+      instruction: 'Upload Photograph',
+      reason: 'Attach a recent passport size photograph.'
+    },
+    {
+      target: '[data-guide-target="ll.docSignature"]',
+      instruction: 'Upload Signature',
+      reason: 'Attach a scanned copy of your signature.'
+    },
+    {
+      target: '[data-guide-target="ll.next4"]',
+      instruction: 'Proceed to Payment',
+      reason: 'Click here to review fees and pay.'
+    },
+    {
+      target: '[data-guide-target="ll.paymentReview"]',
+      instruction: 'Review Fees',
+      reason: 'Verify the breakdown of charges.'
+    },
+    {
+      target: '[data-guide-target="ll.paymentNext"]',
+      instruction: 'Complete Application',
+      reason: 'Click here to submit your mock payment.'
     }
   ]
 };

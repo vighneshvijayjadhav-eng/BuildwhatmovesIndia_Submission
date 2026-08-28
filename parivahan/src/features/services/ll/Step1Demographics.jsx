@@ -33,15 +33,30 @@ export default function Step1Demographics({ data, update, next }) {
       <div className="form-row triple" style={{ marginTop: '24px' }}>
         <div className="field">
           <label>First Name *</label>
-          <input type="text" name="firstName" value={data.firstName} onChange={handleChange} required data-guide-target="ll.firstName" />
+          <input type="text" name="firstName" value={data.firstName} onChange={handleChange} required data-guide-target="ll.firstName" pattern="[A-Za-z\s]+" title="Only letters and spaces allowed" minLength="2" />
         </div>
         <div className="field">
           <label>Last Name *</label>
-          <input type="text" name="lastName" value={data.lastName} onChange={handleChange} required data-guide-target="ll.lastName" />
+          <input type="text" name="lastName" value={data.lastName} onChange={handleChange} required data-guide-target="ll.lastName" pattern="[A-Za-z\s]+" title="Only letters and spaces allowed" minLength="2" />
         </div>
         <div className="field">
           <label>Date of Birth *</label>
-          <input type="date" name="dob" value={data.dob} onChange={handleChange} required data-guide-target="ll.dob" />
+          <input type="date" name="dob" value={data.dob} onChange={handleChange} required data-guide-target="ll.dob" max="2008-12-31" title="You must be at least 18 years old" />
+        </div>
+      </div>
+
+      <div className="form-row triple" style={{ marginTop: '24px' }}>
+        <div className="field">
+          <label>Father's Name *</label>
+          <input type="text" name="fatherName" value={data.fatherName || ''} onChange={handleChange} required data-guide-target="ll.fatherName" pattern="[A-Za-z\s]+" title="Only letters and spaces allowed" minLength="2" />
+        </div>
+        <div className="field">
+          <label>Mother's Name</label>
+          <input type="text" name="motherName" value={data.motherName || ''} onChange={handleChange} data-guide-target="ll.motherName" pattern="[A-Za-z\s]+" title="Only letters and spaces allowed" />
+        </div>
+        <div className="field">
+          <label>Identification Mark</label>
+          <input type="text" name="identMark" value={data.identMark || ''} onChange={handleChange} placeholder="e.g. Mole on right cheek" data-guide-target="ll.identMark" maxLength="100" />
         </div>
       </div>
 

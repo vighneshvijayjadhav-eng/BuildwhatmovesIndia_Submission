@@ -27,8 +27,18 @@ export function GuidedModeProvider({ children }) {
   const stopGuide = useCallback(() => {
     setActive(false);
     setPanelOpen(false);
+    // Don't clear selectedTask or currentStepIndex so we can resume
+  }, []);
+
+  const clearTask = useCallback(() => {
+    setActive(false);
+    setPanelOpen(false);
     setSelectedTask(null);
     setCurrentStepIndex(0);
+  }, []);
+
+  const resumeTask = useCallback(() => {
+    setActive(true);
   }, []);
 
   const nextStep = useCallback(() => {
@@ -52,6 +62,8 @@ export function GuidedModeProvider({ children }) {
     closePanel,
     startTask,
     stopGuide,
+    clearTask,
+    resumeTask,
     nextStep,
     prevStep,
     goToStep,

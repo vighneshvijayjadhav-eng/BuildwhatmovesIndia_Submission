@@ -2,15 +2,17 @@ import { useEffect, useRef, useState, useCallback } from 'react';
 import { useGuidedMode } from './GuidedModeProvider.jsx';
 import { getWorkflowById as getRenewWorkflow } from './workflows/renewLicence.js';
 import { applyLLWorkflow } from '../../data/workflows/applyLL.js';
+import { authEkycWorkflow } from '../../data/workflows/auth_ekyc.js';
 
 // Centralized workflow fetching
 function getWorkflowById(id) {
   if (id === 'applyLL') return applyLLWorkflow;
+  if (id === 'auth_ekyc') return authEkycWorkflow;
   return getRenewWorkflow(id);
 }
 
 export default function GuidedModeEngine() {
-  const { active, selectedTask, currentStepIndex, nextStep, prevStep, stopGuide } = useGuidedMode();
+  const { active, selectedTask, currentStepIndex, nextStep, prevStep, stopGuide, clearTask, resumeTask } = useGuidedMode();
   const [targetRect, setTargetRect] = useState(null);
   const [panelPos, setPanelPos] = useState({ top: 0, left: 0 });
   const [targetFound, setTargetFound] = useState(false);
@@ -21,6 +23,13 @@ export default function GuidedModeEngine() {
 
   const workflow = selectedTask ? getWorkflowById(selectedTask) : null;
   const step = workflow?.steps?.[currentStepIndex] ?? null;
+
+  // Auto-close when completed
+  useEffect(() => {
+    if (active && workflow && currentStepIndex >= workflow.steps.length) {
+      clearTask();
+    }
+  }, [active, currentStepIndex, workflow, clearTask]);
 
   const measureTarget = useCallback(() => {
     if (!step?.target) {
@@ -114,13 +123,22 @@ export default function GuidedModeEngine() {
       return isValid;
     };
 
+    const el = document.querySelector(step.target);
+    
+    // Fast-forward instantly if the field is already filled when this step becomes active (e.g., resuming guide)
+    // We only do this if the element isn't currently focused, to allow the 400ms delay for active typing.
+    if (el && el.tagName !== 'BUTTON' && checkTargetValue() && document.activeElement !== el && !el.contains(document.activeElement)) {
+       nextStep();
+       return;
+    }
+
     // Poll the DOM 5 times a second for changes
     const intervalId = setInterval(() => {
       if (autoAdvanceDebounce.current) return;
       
-      const el = document.querySelector(step.target);
+      const currentEl = document.querySelector(step.target);
       // We don't poll buttons, they require physical clicks
-      if (el && el.tagName !== 'BUTTON' && checkTargetValue()) {
+      if (currentEl && currentEl.tagName !== 'BUTTON' && checkTargetValue()) {
         autoAdvanceDebounce.current = true;
         setTimeout(() => {
           nextStep();
@@ -132,8 +150,8 @@ export default function GuidedModeEngine() {
     // Keep event delegation for button clicks, use CAPTURE phase so it fires before React unmounts elements!
     const handleGlobalClick = (e) => {
       if (autoAdvanceDebounce.current) return;
-      const el = document.querySelector(step.target);
-      if (el && el.tagName === 'BUTTON' && (e.target === el || el.contains(e.target))) {
+      const clickEl = document.querySelector(step.target);
+      if (clickEl && clickEl.tagName === 'BUTTON' && (e.target === clickEl || clickEl.contains(e.target))) {
         autoAdvanceDebounce.current = true;
         setTimeout(() => {
           nextStep();
@@ -171,7 +189,21 @@ export default function GuidedModeEngine() {
     };
   }, [active, step]);
 
-  if (!active || !step) return null;
+  if (!active || !step) {
+    if (!active && selectedTask) {
+      return (
+        <div style={{ position: 'fixed', bottom: 24, right: 24, zIndex: 9999 }}>
+          <button 
+            onClick={resumeTask} 
+            style={{ padding: '12px 20px', borderRadius: '50px', backgroundColor: 'var(--blue)', color: 'white', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.15)', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '8px' }}
+          >
+            ▶ Resume Guided Mode
+          </button>
+        </div>
+      );
+    }
+    return null;
+  }
 
   return (
     <div ref={containerRef} className="guided-mode-overlay" aria-live="polite">

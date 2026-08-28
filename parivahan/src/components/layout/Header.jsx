@@ -5,6 +5,7 @@ import Button from '../ui/Button.jsx';
 import { useApplication } from '../../app/providers/ApplicationProvider.jsx';
 import { useGuidedMode } from '../../features/guided-mode/GuidedModeProvider.jsx';
 import NavigationPanel from '../navigation/NavigationPanel.jsx';
+import officialLogo from '../../assets/images/official-logo.jpg';
 
 export default function Header() {
   const navigate = useNavigate();
@@ -40,8 +41,8 @@ export default function Header() {
 
       <div className="shell nav-wrap">
         <button className="wordmark" onClick={() => navigate('/')} aria-label="Pariwahan Saathi home">
-           <span className="brand-fallback">
-            <span className="wordmark-mark"><Signpost size={28} weight="fill" /></span>
+          <span className="brand-fallback" style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
+            <img src={officialLogo} alt="Pariwahan Saathi Logo" style={{ height: '48px', width: 'auto', borderRadius: '4px' }} />
             <div className="brand-text">
               <span>Pariwahan <b>Saathi</b></span>
               <small>Citizen Service Portal</small>
@@ -57,7 +58,7 @@ export default function Header() {
             </button>
             {activeDropdown === 'll' && (
               <div className="nav-dropdown-menu">
-                <button onClick={() => navigate('/services/ll')}>Application for New Learner Licence</button>
+                <button onClick={() => navigate('/auth/ekyc?service=ll')}>Application for New Learner Licence</button>
                 <button onClick={() => navigate('/services/expired-ll')}>Expired Learner Licence Issue Again</button>
                 <button onClick={() => navigate('/services/ll-edit')}>Services on Learner Licence</button>
                 <button onClick={() => navigate('/services/ll-print')}>Print Learner Licence (Form 3)</button>
@@ -72,7 +73,7 @@ export default function Header() {
             {activeDropdown === 'dl' && (
               <div className="nav-dropdown-menu">
                 <button onClick={() => navigate('/services/new-dl')}>Apply for New Driving Licence</button>
-                <button onClick={() => navigate('/renew')}>Services on DL (Renewal/Duplicate)</button>
+                <button onClick={() => navigate('/auth/ekyc?service=renew')}>Services on DL (Renewal/Duplicate)</button>
                 <button onClick={() => navigate('/services/dl-extract')}>DL Extract</button>
                 <button onClick={() => navigate('/services/dl-print')}>Print Driving Licence</button>
               </div>

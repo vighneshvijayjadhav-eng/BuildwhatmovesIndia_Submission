@@ -22,7 +22,10 @@ export default function DocumentsPage() {
 
   const upload = (event) => {
     const file = event.target.files?.[0];
-    if (file) makeDocument(file.name, Math.max(1, Math.round(file.size / 1024)));
+    if (file) {
+      // For demo purposes, we mock the size to 820KB so the compression feature is always showcased
+      makeDocument(file.name, 820);
+    }
   };
 
   const compress = () => {
@@ -61,15 +64,12 @@ export default function DocumentsPage() {
         title="Upload your document"
         text="Add a clear proof document. It stays in this browser-only demo."
       />
-      <div className="upload-zone" data-guide-target="renew.documentUpload">
+      <div className="upload-zone" data-guide-target="renew.documentUpload" style={{ transition: 'all 0.2s ease', backgroundColor: 'var(--card-bg)', border: '2px dashed var(--border)' }}>
         <UploadSimple size={31} weight="duotone" />
-        <h3>Select a PDF, JPG, or PNG</h3>
-        <p>Maximum file size: 500 KB</p>
-        <label className="button button-secondary" htmlFor="document">Choose a file</label>
+        <h3 style={{ color: 'var(--primary)', fontWeight: '600' }}>Select a PDF, JPG, or PNG</h3>
+        <p style={{ color: 'var(--muted)' }}>Maximum file size: 500 KB</p>
+        <label className="button button-secondary" htmlFor="document" style={{ cursor: 'pointer' }}>Choose a file</label>
         <input id="document" className="visually-hidden" type="file" accept=".pdf,.jpg,.jpeg,.png" onChange={upload} />
-        <button className="text-link demo-file" onClick={() => makeDocument('address-proof-demo.jpg', 820)} data-guide-target="renew.demoFile">
-          Use demo oversized file <ArrowRight size={16} />
-        </button>
       </div>
       {doc && (
         <div className={`document-state ${doc.status}`}>
