@@ -1,0 +1,33 @@
+Pariwahan Guided Mode - requested visual assets
+
+Add only assets you have permission to use. Do not add Government of India,
+Parivahan, Sarathi, ministry, state department, or other official logos,
+seals, emblems, QR codes, certificates, credentials, or identity marks.
+
+1. hero-indian-road.jpg
+   A horizontal 1600 x 1000 editorial photo of an Indian urban road or flyover
+   in early morning light. No readable number plates, no logos, no government
+   building, no text. It will sit beside the home page message.
+
+2. service-roadside.jpg
+   A horizontal 1200 x 800 photo showing an everyday Indian driving context,
+   such as a parked scooter and road signage. No readable plates, brands or
+   official insignia. Used on the Services page.
+
+3. guide-character.png
+   A small transparent PNG, 512 x 512 or larger. Friendly abstract guide
+   character, mature and inclusive, not a robot or official mascot. No text.
+   Used for the idle Guided Mode entry point.
+
+4. project-wordmark.svg or project-wordmark.png
+   Optional fictional wordmark for the name "Raah Sathi". Original artwork
+   only. It must not resemble any government or Parivahan/Sarathi mark.
+
+5. help-road-safety.jpg
+   Optional horizontal 1200 x 700 photo showing a safe Indian road journey.
+   No government branding or readable number plates. Used on the Help page.
+
+How to add assets
+- Put files directly in this folder with the exact names above.
+- The app will use them after the corresponding image references are enabled.
+- Keep files under 500 KB when possible for a fast demo load.
