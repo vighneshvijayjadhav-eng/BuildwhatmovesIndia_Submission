@@ -7,13 +7,13 @@ function Brand() {
       <img
         className="brand-asset"
         src="/project-wordmark.svg"
-        alt="Raah Sathi"
+        alt="Pariwahan Saathi"
         onLoad={(e) => { e.currentTarget.nextElementSibling.style.display = 'none'; }}
         onError={(e) => { e.currentTarget.style.display = 'none'; }}
       />
       <span className="brand-fallback">
         <span className="wordmark-mark"><Signpost size={23} weight="fill" /></span>
-        <span>Raah <b>Sathi</b></span>
+        <span>Pariwahan <b>Saathi</b></span>
       </span>
     </>
   );

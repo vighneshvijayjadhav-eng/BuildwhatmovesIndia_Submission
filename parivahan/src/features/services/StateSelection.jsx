@@ -24,7 +24,7 @@ export default function StateSelection({ onSelect }) {
     <section className="state-selection-hero">
       <div className="shell state-selection-grid">
         <div className="state-copy">
-          <h1>Welcome to Raah Sathi</h1>
+          <h1>Welcome to Pariwahan Saathi</h1>
           <p>Please select your State from below to proceed with the services.</p>
           <form className="state-form" onSubmit={handleSubmit}>
             <div className="field">

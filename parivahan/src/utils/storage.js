@@ -1,4 +1,4 @@
-const STORAGE_KEY = 'raah-sathi-demo';
+const STORAGE_KEY = 'pariwahan-saathi-demo';
 
 export function loadAppState() {
   try {

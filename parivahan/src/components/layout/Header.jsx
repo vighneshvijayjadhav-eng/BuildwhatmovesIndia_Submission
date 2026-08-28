@@ -39,11 +39,11 @@ export default function Header() {
       </div>
 
       <div className="shell nav-wrap">
-        <button className="wordmark" onClick={() => navigate('/')} aria-label="Raah Sathi home">
+        <button className="wordmark" onClick={() => navigate('/')} aria-label="Pariwahan Saathi home">
            <span className="brand-fallback">
             <span className="wordmark-mark"><Signpost size={28} weight="fill" /></span>
             <div className="brand-text">
-              <span>Raah <b>Sathi</b></span>
+              <span>Pariwahan <b>Saathi</b></span>
               <small>Citizen Service Portal</small>
             </div>
           </span>

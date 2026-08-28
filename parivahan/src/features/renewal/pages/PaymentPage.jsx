@@ -40,7 +40,7 @@ export default function PaymentPage() {
           <WarningCircle size={34} weight="duotone" />
           <div>
             <h3>Possible duplicate payment</h3>
-            <p>Reference RAAH-PAY-1928 is already associated with this application. We have placed the duplicate amount in mock refund review.</p>
+            <p>Reference PARIWAHAN-PAY-1928 is already associated with this application. We have placed the duplicate amount in mock refund review.</p>
             <dl>
               <div><dt>Refund status</dt><dd>Under review</dd></div>
               <div><dt>Expected mock update</dt><dd>Within 3-5 working days</dd></div>

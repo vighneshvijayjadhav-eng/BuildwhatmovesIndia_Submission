@@ -2,7 +2,7 @@ export const DEMO_LICENCE = 'MH12 2024 5001234';
 
 export function createInitialApplication() {
   return {
-    id: 'RAAH-26-7841',
+    id: 'PARIWAHAN-26-7841',
     step: 'verify',
     verified: false,
     status: 'Not started',

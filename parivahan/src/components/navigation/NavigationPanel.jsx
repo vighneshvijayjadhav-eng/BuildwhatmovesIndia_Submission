@@ -68,7 +68,7 @@ export default function NavigationPanel({ isOpen, onClose }) {
               <Signpost size={22} weight="fill" />
             </span>
             <div className="brand-text">
-              <span style={{ fontSize: '18px' }}>Raah <b>Sathi</b></span>
+              <span style={{ fontSize: '18px' }}>Pariwahan <b>Saathi</b></span>
               <small style={{ fontSize: '10px' }}>Menu</small>
             </div>
           </div>

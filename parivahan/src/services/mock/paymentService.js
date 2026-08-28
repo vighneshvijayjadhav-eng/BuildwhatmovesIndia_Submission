@@ -9,7 +9,7 @@ export function calculateFee() {
 }
 
 export function processPayment(applicationId, method = 'UPI') {
-  const txId = `RAAH-PAY-${Math.floor(1000 + Math.random() * 9000)}`;
+  const txId = `PARIWAHAN-PAY-${Math.floor(1000 + Math.random() * 9000)}`;
   return {
     success: true,
     transactionId: txId,
@@ -23,7 +23,7 @@ export function processPayment(applicationId, method = 'UPI') {
 export function detectDuplicatePayment(applicationId) {
   return {
     duplicate: true,
-    existingRef: 'RAAH-PAY-1928',
+    existingRef: 'PARIWAHAN-PAY-1928',
     duplicateAmount: 450,
     applicationId,
     refundStatus: 'under-review',

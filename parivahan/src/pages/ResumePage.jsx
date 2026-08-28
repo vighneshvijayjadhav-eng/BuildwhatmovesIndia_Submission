@@ -19,7 +19,7 @@ export default function ResumePage() {
       return;
     }
     // Mock verification: accept any reference that matches the current app or a demo pattern
-    if (refInput === app.id || refInput.startsWith('RAAH-')) {
+    if (refInput === app.id || refInput.startsWith('PARIWAHAN-')) {
       setFound(true);
       setError('');
     } else {
@@ -55,7 +55,7 @@ export default function ResumePage() {
             id="ref"
             value={refInput}
             onChange={(e) => { setRefInput(e.target.value.toUpperCase()); setError(''); }}
-            placeholder="e.g. RAAH-26-7841"
+            placeholder="e.g. PARIWAHAN-26-7841"
             autoComplete="off"
           />
           <small>Try {app.id} for the demo.</small>
