@@ -67,7 +67,7 @@ export default function DocumentsPage() {
         <p>Maximum file size: 500 KB</p>
         <label className="button button-secondary" htmlFor="document">Choose a file</label>
         <input id="document" className="visually-hidden" type="file" accept=".pdf,.jpg,.jpeg,.png" onChange={upload} />
-        <button className="text-link demo-file" onClick={() => makeDocument('address-proof-demo.jpg', 820)}>
+        <button className="text-link demo-file" onClick={() => makeDocument('address-proof-demo.jpg', 820)} data-guide-target="renew.demoFile">
           Use demo oversized file <ArrowRight size={16} />
         </button>
       </div>
@@ -95,7 +95,7 @@ export default function DocumentsPage() {
         </div>
       )}
       {doc?.status === 'oversized' && (
-        <Button variant="secondary" onClick={compress} disabled={processing}>
+        <Button variant="secondary" onClick={compress} disabled={processing} data-guide-target="renew.compressBtn">
           <FileArrowUp size={19} />Compress automatically
         </Button>
       )}
@@ -103,6 +103,7 @@ export default function DocumentsPage() {
         <Button
           disabled={!doc || doc.status === 'oversized' || doc.status === 'compressing'}
           onClick={handleContinue}
+          data-guide-target="renew.documentsNext"
         >
           Continue to payment <ArrowRight size={19} />
         </Button>

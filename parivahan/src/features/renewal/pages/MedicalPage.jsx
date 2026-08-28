@@ -40,7 +40,7 @@ export default function MedicalPage() {
         </div>
       )}
       <div className="form-actions">
-        <Button onClick={handleContinue}>Continue to documents <ArrowRight size={19} /></Button>
+        <Button onClick={handleContinue} data-guide-target="renew.medicalNext">Continue to documents <ArrowRight size={19} /></Button>
       </div>
     </>
   );

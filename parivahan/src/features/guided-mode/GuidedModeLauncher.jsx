@@ -19,12 +19,15 @@ export default function GuidedModeLauncher() {
         onClick={openPanel}
         aria-label="Guided Mode active"
       >
-        <Compass size={22} weight="duotone" />
+        <Compass size={26} weight="duotone" />
+        <span>Guided Mode Active</span>
       </button>
     );
   }
 
   if (panelOpen) {
+    const showComingSoon = () => alert("This feature is currently under development. Please check back later.");
+
     return (
       <aside className="guide-panel" role="dialog" aria-modal="true" aria-label="Guided Mode">
         <button className="panel-close" onClick={closePanel} aria-label="Close Guided Mode">
@@ -35,21 +38,59 @@ export default function GuidedModeLauncher() {
         </span>
         <h2>Guided Mode</h2>
         <p>Choose a task. We will point to the next action on the real page, then wait for you to decide and act.</p>
-        <button className="guide-choice" onClick={handleStartRenewal}>
-          <ClipboardText size={20} />
-          <span>
-            <strong>Renew my driving licence</strong>
-            <small>Start the complete guided journey</small>
-          </span>
-          <CaretRight size={19} />
-        </button>
-        <button className="guide-choice muted" onClick={() => { closePanel(); navigate('/status'); }}>
-          <Timer size={20} />
-          <span>
-            <strong>Track an application</strong>
-            <small>Available without guidance in this demo</small>
-          </span>
-        </button>
+        
+        <div style={{ maxHeight: '45vh', overflowY: 'auto', paddingRight: '8px', marginBottom: '8px' }}>
+          <button className="guide-choice" onClick={() => { startTask('applyLL'); navigate('/services/ll'); }}>
+            <ClipboardText size={20} />
+            <span>
+              <strong>Apply for Learner's Licence</strong>
+              <small>Start the new 4-step wizard guide</small>
+            </span>
+            <CaretRight size={19} />
+          </button>
+          
+          <button className="guide-choice" onClick={handleStartRenewal}>
+            <ClipboardText size={20} />
+            <span>
+              <strong>Renew my driving licence</strong>
+              <small>Start the complete guided journey</small>
+            </span>
+            <CaretRight size={19} />
+          </button>
+          
+          <button className="guide-choice muted" onClick={showComingSoon}>
+            <ClipboardText size={20} />
+            <span>
+              <strong>Apply for Duplicate DL</strong>
+              <small>Feature under development</small>
+            </span>
+          </button>
+
+          <button className="guide-choice muted" onClick={showComingSoon}>
+            <ClipboardText size={20} />
+            <span>
+              <strong>Apply for Change of Address</strong>
+              <small>Feature under development</small>
+            </span>
+          </button>
+          
+          <button className="guide-choice muted" onClick={showComingSoon}>
+            <ClipboardText size={20} />
+            <span>
+              <strong>Name Correction</strong>
+              <small>Feature under development</small>
+            </span>
+          </button>
+
+          <button className="guide-choice muted" onClick={() => { closePanel(); navigate('/status'); }}>
+            <Timer size={20} />
+            <span>
+              <strong>Track an application</strong>
+              <small>Available without guidance in this demo</small>
+            </span>
+          </button>
+        </div>
+        
         <button className="text-link panel-stop" onClick={closePanel}>Not now</button>
       </aside>
     );

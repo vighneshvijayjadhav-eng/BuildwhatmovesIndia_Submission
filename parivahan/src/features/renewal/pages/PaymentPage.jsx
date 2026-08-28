@@ -81,7 +81,7 @@ export default function PaymentPage() {
         <p>This is a mock payment screen. No card, UPI, or bank information is collected.</p>
       </div>
       <div className="form-actions">
-        <Button onClick={pay}><CreditCard size={19} />Pay Rs.{fee.total}</Button>
+        <Button onClick={pay} data-guide-target="renew.paymentNext"><CreditCard size={19} />Pay Rs.{fee.total}</Button>
         <Button variant="quiet" onClick={duplicate}>Test duplicate-payment recovery</Button>
       </div>
     </>

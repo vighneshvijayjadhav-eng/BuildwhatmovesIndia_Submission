@@ -1,6 +1,13 @@
 import { useEffect, useRef, useState, useCallback } from 'react';
 import { useGuidedMode } from './GuidedModeProvider.jsx';
-import { getWorkflowById } from './workflows/renewLicence.js';
+import { getWorkflowById as getRenewWorkflow } from './workflows/renewLicence.js';
+import { applyLLWorkflow } from '../../data/workflows/applyLL.js';
+
+// Centralized workflow fetching
+function getWorkflowById(id) {
+  if (id === 'applyLL') return applyLLWorkflow;
+  return getRenewWorkflow(id);
+}
 
 export default function GuidedModeEngine() {
   const { active, selectedTask, currentStepIndex, nextStep, prevStep, stopGuide } = useGuidedMode();
@@ -8,7 +15,9 @@ export default function GuidedModeEngine() {
   const [panelPos, setPanelPos] = useState({ top: 0, left: 0 });
   const [targetFound, setTargetFound] = useState(false);
   const containerRef = useRef(null);
-  const observerRef = useRef(null);
+  
+  // Track if we just auto-advanced to prevent double-skipping
+  const autoAdvanceDebounce = useRef(false);
 
   const workflow = selectedTask ? getWorkflowById(selectedTask) : null;
   const step = workflow?.steps?.[currentStepIndex] ?? null;
@@ -31,54 +40,134 @@ export default function GuidedModeEngine() {
 
     const panelWidth = 340;
     const panelHeight = 180;
-    const margin = 16;
-    let top = rect.bottom + margin + window.scrollY;
-    let left = rect.left + window.scrollX;
+    const margin = 20;
+    
+    // Position panel relative to viewport (fixed)
+    let top = rect.bottom + margin;
+    let left = rect.left;
 
     if (left + panelWidth > window.innerWidth - margin) {
       left = window.innerWidth - panelWidth - margin;
     }
     if (left < margin) left = margin;
-    if (top + panelHeight > window.innerHeight + window.scrollY - margin) {
-      top = rect.top + window.scrollY - panelHeight - margin;
+    
+    if (top + panelHeight > window.innerHeight - margin) {
+      top = rect.top - panelHeight - margin;
+    }
+    if (top < margin) {
+      top = margin;
     }
 
     setPanelPos({ top, left });
   }, [step]);
 
+  // RequestAnimationFrame loop for silky smooth target tracking
   useEffect(() => {
     if (!active || !step) return;
+    
     measureTarget();
-    const onResize = () => measureTarget();
-    const onScroll = () => measureTarget();
-    window.addEventListener('resize', onResize);
-    window.addEventListener('scroll', onScroll, true);
-
-    observerRef.current = new MutationObserver(() => measureTarget());
-    observerRef.current.observe(document.body, { childList: true, subtree: true });
-
-    const interval = setInterval(measureTarget, 500);
+    
+    let animationFrameId;
+    const loop = () => {
+      measureTarget();
+      animationFrameId = requestAnimationFrame(loop);
+    };
+    loop();
 
     return () => {
-      window.removeEventListener('resize', onResize);
-      window.removeEventListener('scroll', onScroll, true);
-      observerRef.current?.disconnect();
-      clearInterval(interval);
+      cancelAnimationFrame(animationFrameId);
     };
   }, [active, step, measureTarget]);
 
+  // V2 POLLING ENGINE: Bulletproof Dynamic Progression
+  useEffect(() => {
+    if (!active || !step?.target) return;
+    
+    const checkTargetValue = () => {
+      const el = document.querySelector(step.target);
+      if (!el) return false;
+      
+      let isValid = false;
+      
+      if (el.tagName === 'INPUT' || el.tagName === 'SELECT') {
+        if (el.type === 'checkbox' || el.type === 'radio') {
+          isValid = el.checked;
+        } else if (el.type === 'file') {
+          isValid = el.files && el.files.length > 0;
+        } else {
+          isValid = el.value.trim().length > 0;
+        }
+      } else {
+        // Target is a wrapper, check if ANY input inside it has been interacted with
+        const inputs = el.querySelectorAll('input, select');
+        for (const input of inputs) {
+          if (input.type === 'checkbox' || input.type === 'radio') {
+            if (input.checked) { isValid = true; break; }
+          } else if (input.type === 'file') {
+            if (input.files && input.files.length > 0) { isValid = true; break; }
+          } else {
+            if (input.value.trim().length > 0) { isValid = true; break; }
+          }
+        }
+      }
+      
+      return isValid;
+    };
+
+    // Poll the DOM 5 times a second for changes
+    const intervalId = setInterval(() => {
+      if (autoAdvanceDebounce.current) return;
+      
+      const el = document.querySelector(step.target);
+      // We don't poll buttons, they require physical clicks
+      if (el && el.tagName !== 'BUTTON' && checkTargetValue()) {
+        autoAdvanceDebounce.current = true;
+        setTimeout(() => {
+          nextStep();
+          autoAdvanceDebounce.current = false;
+        }, 400); // 400ms delay to let the user see what they typed before jumping
+      }
+    }, 200);
+
+    // Keep event delegation for button clicks, use CAPTURE phase so it fires before React unmounts elements!
+    const handleGlobalClick = (e) => {
+      if (autoAdvanceDebounce.current) return;
+      const el = document.querySelector(step.target);
+      if (el && el.tagName === 'BUTTON' && (e.target === el || el.contains(e.target))) {
+        autoAdvanceDebounce.current = true;
+        setTimeout(() => {
+          nextStep();
+          autoAdvanceDebounce.current = false;
+        }, 200);
+      }
+    };
+    
+    document.addEventListener('click', handleGlobalClick, true);
+
+    return () => {
+      clearInterval(intervalId);
+      document.removeEventListener('click', handleGlobalClick, true);
+    };
+  }, [active, step, nextStep]);
+
+  // Highlighter class toggler
   useEffect(() => {
     if (!active || !step?.target) {
       document.querySelectorAll('.guide-target-active').forEach((el) => el.classList.remove('guide-target-active'));
-      document.body.classList.remove('guide-deemphasis');
       return;
     }
-    document.body.classList.add('guide-deemphasis');
     const el = document.querySelector(step.target);
     if (el) el.classList.add('guide-target-active');
+    
+    if (el) {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < 0 || rect.bottom > window.innerHeight) {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+    
     return () => {
       document.querySelectorAll('.guide-target-active').forEach((e) => e.classList.remove('guide-target-active'));
-      document.body.classList.remove('guide-deemphasis');
     };
   }, [active, step]);
 
@@ -91,23 +180,28 @@ export default function GuidedModeEngine() {
           className="guide-target-highlight"
           style={{
             position: 'fixed',
-            top: targetRect.top - 6,
-            left: targetRect.left - 6,
+            top: 0,
+            left: 0,
             width: targetRect.width + 12,
             height: targetRect.height + 12,
-            borderRadius: 10,
+            borderRadius: 8,
             pointerEvents: 'none',
             zIndex: 33,
-            boxShadow: '0 0 0 9999px rgba(16, 42, 94, 0.15), 0 0 0 3px rgba(21, 94, 239, 0.35)',
+            transform: `translate3d(${targetRect.left - 6}px, ${targetRect.top - 6}px, 0)`,
+            boxShadow: '0 0 15px rgba(21, 94, 239, 0.4)', 
+            border: '3px solid #155eef',
+            transition: 'transform 0.25s cubic-bezier(0.2, 0, 0, 1), width 0.2s ease, height 0.2s ease'
           }}
         />
       )}
       <aside
         className="guide-instruction"
         style={{
-          position: 'absolute',
-          top: panelPos.top,
-          left: panelPos.left,
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          transform: `translate3d(${panelPos.left}px, ${panelPos.top}px, 0)`,
+          transition: 'transform 0.3s cubic-bezier(0.2, 0, 0, 1)',
         }}
       >
         <div>
@@ -119,7 +213,7 @@ export default function GuidedModeEngine() {
         {!targetFound && <p className="guide-missing-target">Target not visible. Scroll to find it.</p>}
         <div className="guide-step-nav">
           <button onClick={prevStep} disabled={currentStepIndex === 0}>Previous</button>
-          <button onClick={nextStep}>Next</button>
+          <button onClick={nextStep}>Skip</button>
           <button onClick={stopGuide} className="guide-stop">Stop</button>
         </div>
       </aside>

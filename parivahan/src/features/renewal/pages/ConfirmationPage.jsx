@@ -17,16 +17,41 @@ export default function ConfirmationPage() {
       <p className="eyebrow">Mock application submitted</p>
       <h1>Your renewal request is in progress.</h1>
       <p>Your reference number is <strong>{app.id}</strong>. This is a fictional record created only for this concept project.</p>
-      <div className="receipt">
-        <div><span>Service</span><strong>Driving licence renewal</strong></div>
-        <div><span>Submitted</span><strong>{submittedDate}</strong></div>
-        <div>
-          <span>Payment</span>
-          <strong>{app.refundStatus === 'initiated' ? 'Paid, refund review started' : 'Mock payment complete'}</strong>
+      <div className="premium-receipt">
+        <div className="premium-receipt-header">
+          <div>
+            <h3>Application Receipt</h3>
+            <p>Ref: {app.id}</p>
+          </div>
+          <div className="barcode-mock">
+            {[2,4,1,3,2,1,5,2,1,4,2,3].map((w, i) => <span key={i} style={{ width: `${w}px` }}></span>)}
+          </div>
+        </div>
+        <div className="premium-receipt-body">
+          <div className="receipt-field full-width">
+            <label>Service Type</label>
+            <span>Driving licence renewal</span>
+          </div>
+          <div className="receipt-field">
+            <label>Applicant Name</label>
+            <span>{app.name || 'Demo User'}</span>
+          </div>
+          <div className="receipt-field">
+            <label>Licence Number</label>
+            <span>{app.licenceNumber || 'Not Provided'}</span>
+          </div>
+          <div className="receipt-field full-width">
+            <label>Payment Status</label>
+            <span>{app.refundStatus === 'initiated' ? 'Paid (Refund review started)' : 'Success (Mock payment)'}</span>
+          </div>
+        </div>
+        <div className="premium-receipt-footer">
+          <strong><CheckCircle size={20} weight="fill" /> Mock Transaction Complete</strong>
+          <span style={{ color: 'var(--muted)', fontSize: '13px', fontWeight: 600 }}>{submittedDate}</span>
         </div>
       </div>
       <div className="form-actions">
-        <Button onClick={() => navigate('/status')}>
+        <Button onClick={() => navigate('/status')} data-guide-target="renew.confirmationNext">
           Track application <ArrowRight size={19} />
         </Button>
         <Button variant="secondary" onClick={() => window.print()}>

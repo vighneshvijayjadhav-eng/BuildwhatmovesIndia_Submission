@@ -66,7 +66,7 @@ export default function VerifyPage() {
         </p>
       )}
       <div className="form-actions">
-        <Button type="submit">Verify licence <ArrowRight size={19} /></Button>
+        <Button type="submit" data-guide-target="renew.verifyNext">Verify licence <ArrowRight size={19} /></Button>
       </div>
     </form>
   );

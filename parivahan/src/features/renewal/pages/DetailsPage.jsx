@@ -31,7 +31,7 @@ export default function DetailsPage() {
         <p>Need a correction? In a production service this would open a separate, citizen-controlled request. This demo continues with the sample record.</p>
       </div>
       <div className="form-actions">
-        <Button onClick={handleContinue}>Details are correct <ArrowRight size={19} /></Button>
+        <Button onClick={handleContinue} data-guide-target="renew.detailsNext">Details are correct <ArrowRight size={19} /></Button>
       </div>
     </>
   );
