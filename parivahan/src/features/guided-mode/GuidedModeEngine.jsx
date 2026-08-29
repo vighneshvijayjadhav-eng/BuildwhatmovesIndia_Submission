@@ -73,6 +73,12 @@ export default function GuidedModeEngine() {
     const rect = el.getBoundingClientRect();
     setTargetRect(rect);
     setTargetFound(true);
+    const isMobile = window.innerWidth <= 880;
+    
+    if (isMobile) {
+      setPanelPos({ isMobile: true });
+      return;
+    }
 
     const panelWidth = 290;
     const panelHeight = 140;
@@ -287,13 +293,23 @@ export default function GuidedModeEngine() {
       )}
       <aside
         className="guide-instruction"
-        style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          transform: `translate3d(${safePos.left}px, ${safePos.top}px, 0)`,
-          transition: 'transform 0.3s cubic-bezier(0.2, 0, 0, 1)',
-        }}
+        style={
+          safePos.isMobile 
+            ? {
+                position: 'fixed',
+                bottom: '16px',
+                left: '50%',
+                transform: 'translateX(-50%)',
+                margin: 0
+              }
+            : {
+                position: 'fixed',
+                top: 0,
+                left: 0,
+                transform: `translate3d(${safePos.left}px, ${safePos.top}px, 0)`,
+                transition: 'transform 0.3s cubic-bezier(0.2, 0, 0, 1)',
+              }
+        }
       >
         {/* ── Header row: title + minimize ── */}
         <div className="guide-header">
