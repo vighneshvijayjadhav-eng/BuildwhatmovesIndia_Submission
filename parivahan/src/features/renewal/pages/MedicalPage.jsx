@@ -25,9 +25,6 @@ export default function MedicalPage() {
           <div>
             <h3>Medical documentation is required</h3>
             <p>For this sample journey, a Form 1A document is needed before the application can continue. This is not medical advice.</p>
-            <button className="text-link" onClick={() => navigate('/services/find-authorised-doctor')}>
-              Find a doctor preview <ArrowSquareOut size={17} />
-            </button>
           </div>
         </div>
       ) : (
