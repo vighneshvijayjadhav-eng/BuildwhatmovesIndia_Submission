@@ -56,6 +56,11 @@
   .status-top { flex-direction: column; }
   .footer-wrap { grid-template-columns: 1fr; }
   .footer-links { flex-wrap: wrap; }
+  
+  /* Form Responsiveness */
+  .form-row, .form-row.triple, .vehicle-classes, .premium-receipt-body {
+    grid-template-columns: 1fr;
+  }
 
   /* Guided mode mobile */
   .guide-fab { right: 16px; bottom: 16px; }
