@@ -1,22 +1,23 @@
+import { lazy } from 'react';
 import { createBrowserRouter } from 'react-router-dom';
 import Layout from './Layout.jsx';
-import Home from '../pages/Home.jsx';
-import ServiceDirectory from '../features/services/ServiceDirectory.jsx';
-import ServicePreview from '../features/services/ServicePreview.jsx';
-import LLWizard from '../features/services/ll/LLWizard.jsx';
-import EkycAuth from '../features/auth/EkycAuth.jsx';
-import RenewalLayout from '../features/renewal/pages/RenewalLayout.jsx';
-import VerifyPage from '../features/renewal/pages/VerifyPage.jsx';
-import DetailsPage from '../features/renewal/pages/DetailsPage.jsx';
-import MedicalPage from '../features/renewal/pages/MedicalPage.jsx';
-import DocumentsPage from '../features/renewal/pages/DocumentsPage.jsx';
-import PaymentPage from '../features/renewal/pages/PaymentPage.jsx';
-import ConfirmationPage from '../features/renewal/pages/ConfirmationPage.jsx';
-import ApplicationStatus from '../features/application-status/ApplicationStatus.jsx';
-import Help from '../pages/Help.jsx';
-import Accessibility from '../pages/Accessibility.jsx';
 
-import ResumePage from '../pages/ResumePage.jsx';
+const Home = lazy(() => import('../pages/Home.jsx'));
+const ServiceDirectory = lazy(() => import('../features/services/ServiceDirectory.jsx'));
+const ServicePreview = lazy(() => import('../features/services/ServicePreview.jsx'));
+const LLWizard = lazy(() => import('../features/services/ll/LLWizard.jsx'));
+const EkycAuth = lazy(() => import('../features/auth/EkycAuth.jsx'));
+const RenewalLayout = lazy(() => import('../features/renewal/pages/RenewalLayout.jsx'));
+const VerifyPage = lazy(() => import('../features/renewal/pages/VerifyPage.jsx'));
+const DetailsPage = lazy(() => import('../features/renewal/pages/DetailsPage.jsx'));
+const MedicalPage = lazy(() => import('../features/renewal/pages/MedicalPage.jsx'));
+const DocumentsPage = lazy(() => import('../features/renewal/pages/DocumentsPage.jsx'));
+const PaymentPage = lazy(() => import('../features/renewal/pages/PaymentPage.jsx'));
+const ConfirmationPage = lazy(() => import('../features/renewal/pages/ConfirmationPage.jsx'));
+const ApplicationStatus = lazy(() => import('../features/application-status/ApplicationStatus.jsx'));
+const Help = lazy(() => import('../pages/Help.jsx'));
+const Accessibility = lazy(() => import('../pages/Accessibility.jsx'));
+const ResumePage = lazy(() => import('../pages/ResumePage.jsx'));
 
 export const router = createBrowserRouter([
   {

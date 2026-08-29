@@ -22,6 +22,7 @@ export default function ApplyLearnerLicence() {
     vehicleClasses: []
   });
 
+  const [error, setError] = useState('');
   const [submitted, setSubmitted] = useState(false);
 
   const handleChange = (e) => {
@@ -36,11 +37,21 @@ export default function ApplyLearnerLicence() {
     } else {
       setFormData(prev => ({ ...prev, [name]: value }));
     }
+    setError('');
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setSubmitted(true);
+    if (e.target.checkValidity()) {
+      if (formData.vehicleClasses.length === 0) {
+        setError('Please select at least one class of vehicle.');
+        return;
+      }
+      setError('');
+      setSubmitted(true);
+    } else {
+      setError('Please fill all required fields correctly.');
+    }
   };
 
   if (submitted) {
@@ -161,7 +172,8 @@ export default function ApplyLearnerLicence() {
           </div>
         </section>
 
-        <div className="form-actions">
+        <div className="form-actions" style={{ flexWrap: 'wrap' }}>
+          {error && <p className="form-error" style={{ width: '100%', marginBottom: '10px' }}>{error}</p>}
           <Button type="button" variant="secondary" onClick={() => navigate('/')}>Cancel</Button>
           <Button type="submit">Submit Application <ArrowRight size={18} /></Button>
         </div>

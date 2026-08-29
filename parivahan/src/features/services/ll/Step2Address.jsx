@@ -1,14 +1,28 @@
+import { useState } from 'react';
 import Button from '../../../components/ui/Button.jsx';
 import { ArrowRight, ArrowLeft } from '@phosphor-icons/react';
 
 export default function Step2Address({ data, update, next, prev }) {
+  const [error, setError] = useState('');
+
   const handleChange = (e) => {
     const value = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
     update({ [e.target.name]: value });
+    setError('');
+  };
+
+  const handleNext = (e) => {
+    e.preventDefault();
+    if (e.target.checkValidity()) {
+      setError('');
+      next();
+    } else {
+      setError('Please fill all required fields correctly before proceeding.');
+    }
   };
 
   return (
-    <form onSubmit={(e) => { e.preventDefault(); next(); }} className="form-section">
+    <form onSubmit={handleNext} className="form-section">
       <h3>2. Address Details</h3>
       
       <div className="form-row">
@@ -57,7 +71,8 @@ export default function Step2Address({ data, update, next, prev }) {
         </div>
       </div>
 
-      <div className="form-actions" style={{ justifyContent: 'space-between', marginTop: '24px' }}>
+      <div className="form-actions" style={{ justifyContent: 'space-between', marginTop: '24px', flexWrap: 'wrap' }}>
+        {error && <p className="form-error" style={{ width: '100%', marginBottom: '10px' }}>{error}</p>}
         <Button type="button" variant="secondary" onClick={prev}><ArrowLeft size={18} /> Previous</Button>
         <Button type="submit" data-guide-target="ll.next2">Next: Medical & Vehicles <ArrowRight size={18} /></Button>
       </div>

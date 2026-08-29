@@ -1,13 +1,27 @@
+import { useState } from 'react';
 import Button from '../../../components/ui/Button.jsx';
 import { ArrowRight } from '@phosphor-icons/react';
 
 export default function Step1Demographics({ data, update, next }) {
+  const [error, setError] = useState('');
+
   const handleChange = (e) => {
     update({ [e.target.name]: e.target.value });
+    setError(''); // Clear error on change
+  };
+
+  const handleNext = (e) => {
+    e.preventDefault();
+    if (e.target.checkValidity()) {
+      setError('');
+      next();
+    } else {
+      setError('Please fill all required fields correctly before proceeding.');
+    }
   };
 
   return (
-    <form onSubmit={(e) => { e.preventDefault(); next(); }} className="form-section">
+    <form onSubmit={handleNext} className="form-section">
       <h3>1. Authentication & Demographics</h3>
       
       <div className="form-row">
@@ -90,6 +104,7 @@ export default function Step1Demographics({ data, update, next }) {
       </div>
 
       <div className="form-actions">
+        {error && <p className="form-error" style={{ width: '100%', marginBottom: '10px' }}>{error}</p>}
         <Button type="submit" data-guide-target="ll.next1">Next: Address <ArrowRight size={18} /></Button>
       </div>
     </form>

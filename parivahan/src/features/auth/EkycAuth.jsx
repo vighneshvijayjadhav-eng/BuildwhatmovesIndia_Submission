@@ -15,25 +15,33 @@ export default function EkycAuth() {
   const navigate = useNavigate();
   const { startTask } = useGuidedMode();
 
+  const [error, setError] = useState('');
+
   const service = searchParams.get('service') || 'll'; // default to ll
   const targetRoute = service === 'renew' ? '/renew' : `/services/${service}`;
 
   const handleSendOtp = (e) => {
     e.preventDefault();
-    if (aadhaar.length === 12 || aadhaar.length === 0) {
+    if (aadhaar.length === 12) {
+      setError('');
       setStep(2);
       setShowToast(true);
       setTimeout(() => setShowToast(false), 5000);
+    } else {
+      setError('Please enter a valid 12-digit Aadhaar number.');
     }
   };
 
   const handleVerify = (e) => {
     e.preventDefault();
-    if (otp.length === 6 || otp.length === 0) {
+    if (otp.length === 6) {
+      setError('');
       // Simulate verification delay
       setTimeout(() => {
         navigate(targetRoute);
       }, 500);
+    } else {
+      setError('Please enter a valid 6-digit OTP.');
     }
   };
 
@@ -78,6 +86,8 @@ export default function EkycAuth() {
               </p>
             </div>
             
+            {error && <p className="form-error">{error}</p>}
+            
             {aadhaar.length === 12 && (
               <div style={{ marginBottom: '24px', textAlign: 'center' }}>
                 <p style={{ fontSize: '14px', color: 'var(--primary)', marginBottom: '12px', fontWeight: '600' }}>Fetching Details from UIDAI...</p>
@@ -114,6 +124,8 @@ export default function EkycAuth() {
                 style={{ fontSize: '24px', letterSpacing: '8px', textAlign: 'center' }}
               />
             </div>
+            
+            {error && <p className="form-error">{error}</p>}
             
             <Button type="submit" data-guide-target="auth.verify" style={{ width: '100%', justifyContent: 'center' }}>
               <CheckCircle size={18} /> Verify & Proceed
