@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useCallback } from 'react';
+import { useEffect, useRef, useState, useCallback, useMemo } from 'react';
 import { useGuidedMode } from './GuidedModeProvider.jsx';
 import { getWorkflowById as getRenewWorkflow } from './workflows/renewLicence.js';
 import { applyLLWorkflow } from '../../data/workflows/applyLL.js';
@@ -12,9 +12,9 @@ function getWorkflowById(id) {
 }
 
 export default function GuidedModeEngine() {
-  const { active, selectedTask, currentStepIndex, nextStep, prevStep, stopGuide, clearTask, resumeTask } = useGuidedMode();
+  const { active, selectedTask, currentStepIndex, nextStep, prevStep, stopGuide, clearTask, resumeTask, goToStep } = useGuidedMode();
   const [targetRect, setTargetRect] = useState(null);
-  const [panelPos, setPanelPos] = useState({ top: 0, left: 0 });
+  const [panelPos, setPanelPos] = useState(null);
   const [targetFound, setTargetFound] = useState(false);
   const containerRef = useRef(null);
   
@@ -24,32 +24,59 @@ export default function GuidedModeEngine() {
   const workflow = selectedTask ? getWorkflowById(selectedTask) : null;
   const step = workflow?.steps?.[currentStepIndex] ?? null;
 
-  // Auto-close when completed
+  const [showWhy, setShowWhy] = useState(false);
+  const [hasAutoStarted, setHasAutoStarted] = useState(false);
+
+  // Auto-sync starting step with the current page
   useEffect(() => {
-    if (active && workflow && currentStepIndex >= workflow.steps.length) {
-      clearTask();
+    if (!active) {
+      setHasAutoStarted(false);
+      return;
     }
-  }, [active, currentStepIndex, workflow, clearTask]);
+    if (active && workflow && !hasAutoStarted) {
+      setHasAutoStarted(true);
+      for (let i = 0; i < workflow.steps.length; i++) {
+        if (document.querySelector(workflow.steps[i].target)) {
+          if (i > 0) goToStep(i);
+          break;
+        }
+      }
+    }
+  }, [active, workflow, hasAutoStarted, goToStep]);
+
+  // Reset "Why" when step changes
+  useEffect(() => {
+    setShowWhy(false);
+  }, [currentStepIndex]);
+
+  // Compute active section index for the progress indicator
+  const activeSectionIndex = useMemo(() => {
+    if (!workflow?.sections || !step) return 0;
+    return workflow.sections.findIndex(s => s.id === step.section);
+  }, [workflow, step]);
 
   const measureTarget = useCallback(() => {
     if (!step?.target) {
       setTargetFound(false);
       setTargetRect(null);
+      setPanelPos(null);
       return;
     }
     const el = document.querySelector(step.target);
     if (!el) {
       setTargetFound(false);
       setTargetRect(null);
+      // Default position: bottom-right area when target not found
+      setPanelPos({ top: window.innerHeight - 200, left: window.innerWidth - 310 });
       return;
     }
     const rect = el.getBoundingClientRect();
     setTargetRect(rect);
     setTargetFound(true);
 
-    const panelWidth = 340;
-    const panelHeight = 180;
-    const margin = 20;
+    const panelWidth = 290;
+    const panelHeight = 140;
+    const margin = 14;
     
     // Position panel relative to viewport (fixed)
     let top = rect.bottom + margin;
@@ -125,8 +152,7 @@ export default function GuidedModeEngine() {
 
     const el = document.querySelector(step.target);
     
-    // Fast-forward instantly if the field is already filled when this step becomes active (e.g., resuming guide)
-    // We only do this if the element isn't currently focused, to allow the 400ms delay for active typing.
+    // Fast-forward instantly if the field is already filled when this step becomes active
     if (el && el.tagName !== 'BUTTON' && checkTargetValue() && document.activeElement !== el && !el.contains(document.activeElement)) {
        nextStep();
        return;
@@ -137,17 +163,16 @@ export default function GuidedModeEngine() {
       if (autoAdvanceDebounce.current) return;
       
       const currentEl = document.querySelector(step.target);
-      // We don't poll buttons, they require physical clicks
       if (currentEl && currentEl.tagName !== 'BUTTON' && checkTargetValue()) {
         autoAdvanceDebounce.current = true;
         setTimeout(() => {
           nextStep();
           autoAdvanceDebounce.current = false;
-        }, 400); // 400ms delay to let the user see what they typed before jumping
+        }, 400);
       }
     }, 200);
 
-    // Keep event delegation for button clicks, use CAPTURE phase so it fires before React unmounts elements!
+    // Keep event delegation for button clicks
     const handleGlobalClick = (e) => {
       if (autoAdvanceDebounce.current) return;
       const clickEl = document.querySelector(step.target);
@@ -189,13 +214,14 @@ export default function GuidedModeEngine() {
     };
   }, [active, step]);
 
-  if (!active || !step) {
-    if (!active && selectedTask) {
+  // ─── RENDER: Inactive / Resume button ────────────────────────────
+  if (!active) {
+    if (selectedTask) {
       return (
         <div style={{ position: 'fixed', bottom: 24, right: 24, zIndex: 9999 }}>
           <button 
             onClick={resumeTask} 
-            style={{ padding: '12px 20px', borderRadius: '50px', backgroundColor: 'var(--blue)', color: 'white', border: 'none', boxShadow: '0 4px 12px rgba(0,0,0,0.15)', cursor: 'pointer', fontWeight: 'bold', display: 'flex', alignItems: 'center', gap: '8px' }}
+            className="guide-fab guide-fab-active"
           >
             ▶ Resume Guided Mode
           </button>
@@ -204,6 +230,39 @@ export default function GuidedModeEngine() {
     }
     return null;
   }
+
+  // ─── RENDER: Completion screen ───────────────────────────────────
+  if (active && workflow && currentStepIndex >= workflow.steps.length) {
+    return (
+      <div className="guided-mode-overlay completion-screen" aria-live="polite">
+        <aside className="guide-instruction guide-completion">
+          <div style={{ textAlign: 'center', marginBottom: '12px' }}>
+            <span style={{ fontSize: '2.2rem' }}>🎉</span>
+          </div>
+          <h2 style={{ textAlign: 'center', fontSize: '16px', margin: '0 0 6px' }}>You're all set!</h2>
+          <p style={{ textAlign: 'center', margin: '0 0 12px', fontSize: '13px' }}>Your guided journey is complete.</p>
+          
+          <div style={{ padding: '10px 12px', backgroundColor: '#f0fdf4', borderRadius: '6px', color: '#166534', fontSize: '12px', lineHeight: '1.5', marginBottom: '12px' }}>
+            <strong>Next steps:</strong> Follow any remaining on-screen instructions.
+          </div>
+
+          <div className="guide-step-nav" style={{ justifyContent: 'center', gap: '8px' }}>
+            <button onClick={clearTask}>Exit Guide</button>
+            <button onClick={() => { clearTask(); window.location.href = '/'; }} style={{ backgroundColor: 'var(--blue)', color: 'white' }}>Home</button>
+          </div>
+        </aside>
+      </div>
+    );
+  }
+
+  if (!step) return null;
+
+  // ─── Build compact progress bar ──────────────────────────────────
+  const totalSections = workflow?.sections?.length || 0;
+  const currentSectionTitle = workflow?.sections?.[activeSectionIndex]?.title || '';
+
+  // Use panelPos or a safe default
+  const safePos = panelPos || { top: window.innerHeight - 200, left: window.innerWidth - 310 };
 
   return (
     <div ref={containerRef} className="guided-mode-overlay" aria-live="polite">
@@ -232,20 +291,55 @@ export default function GuidedModeEngine() {
           position: 'fixed',
           top: 0,
           left: 0,
-          transform: `translate3d(${panelPos.left}px, ${panelPos.top}px, 0)`,
+          transform: `translate3d(${safePos.left}px, ${safePos.top}px, 0)`,
           transition: 'transform 0.3s cubic-bezier(0.2, 0, 0, 1)',
         }}
       >
-        <div>
+        {/* ── Header row: title + minimize ── */}
+        <div className="guide-header">
           <span>Guided Mode</span>
           <button aria-label="Minimize guide" onClick={stopGuide}>−</button>
         </div>
+
+        {/* ── Compact progress bar ── */}
+        {totalSections > 0 && (
+          <div className="guide-mini-progress">
+            <div className="guide-mini-track">
+              {workflow.sections.map((sec, idx) => (
+                <div
+                  key={sec.id}
+                  className={`guide-mini-dot ${idx < activeSectionIndex ? 'done' : idx === activeSectionIndex ? 'active' : ''}`}
+                  title={sec.title}
+                />
+              ))}
+            </div>
+            <span className="guide-mini-label">
+              Step {activeSectionIndex + 1}/{totalSections} · {currentSectionTitle}
+            </span>
+          </div>
+        )}
+
+        {/* ── Instruction ── */}
         <h2>{step.instruction}</h2>
-        <p>{step.reason}</p>
-        {!targetFound && <p className="guide-missing-target">Target not visible. Scroll to find it.</p>}
+        
+        {/* ── Why toggle ── */}
+        <button 
+          onClick={() => setShowWhy(!showWhy)}
+          className="guide-why-toggle"
+        >
+          {showWhy ? '▾' : '▸'} Why do I need this?
+        </button>
+        {showWhy && (
+          <p className="guide-why-content">
+            {step.reason}
+          </p>
+        )}
+
+        {!targetFound && <p className="guide-missing-target">Target not on this page. Use Skip to advance.</p>}
+        
+        {/* ── Navigation ── */}
         <div className="guide-step-nav">
           <button onClick={prevStep} disabled={currentStepIndex === 0}>Previous</button>
-          <button onClick={nextStep}>Skip</button>
           <button onClick={stopGuide} className="guide-stop">Stop</button>
         </div>
       </aside>

@@ -48,7 +48,7 @@ export default function GuidedModeLauncher() {
         <p>Choose a task. We will point to the next action on the real page, then wait for you to decide and act.</p>
         
         <div style={{ maxHeight: '45vh', overflowY: 'auto', paddingRight: '8px', marginBottom: '8px' }}>
-          <button className="guide-choice" onClick={() => { startTask('applyLL'); navigate('/auth/ekyc?service=ll'); }}>
+          <button className="guide-choice" onClick={() => { startTask('applyLL'); navigate('/'); }}>
             <ClipboardText size={20} />
             <span>
               <strong>Apply for Learner's Licence</strong>

@@ -2,12 +2,14 @@ import { Suspense } from 'react';
 import { Outlet } from 'react-router-dom';
 import Header from '../components/layout/Header.jsx';
 import Footer from '../components/layout/Footer.jsx';
+import ScrollToTop from '../components/layout/ScrollToTop.jsx';
 import GuidedModeLauncher from '../features/guided-mode/GuidedModeLauncher.jsx';
 import GuidedModeEngine from '../features/guided-mode/GuidedModeEngine.jsx';
 
 export default function Layout() {
   return (
     <>
+      <ScrollToTop />
       <a className="skip-link" href="#main">Skip to main content</a>
       <div className="prototype-notice">
         <span>Concept prototype</span>

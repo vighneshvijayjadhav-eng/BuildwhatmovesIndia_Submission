@@ -52,6 +52,8 @@ export default function Header() {
 
         <nav className={`nav-links ${menuOpen ? 'open' : ''}`} aria-label="Main navigation">
           
+          <button onClick={() => { navigate('/'); setMenuOpen(false); }}>Home</button>
+
           <div className="nav-dropdown" onMouseLeave={() => setActiveDropdown(null)}>
             <button className="nav-dropdown-trigger" onMouseEnter={() => toggleDropdown('ll')} onClick={() => toggleDropdown('ll')}>
               Learner Licence <CaretDown size={14} weight="bold" />

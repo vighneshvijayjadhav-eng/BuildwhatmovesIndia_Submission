@@ -1,8 +1,10 @@
 import { useState } from 'react';
 import { ArrowRight, MapPin } from '@phosphor-icons/react';
+import { useGuidedMode } from '../guided-mode/GuidedModeProvider.jsx';
 
 export default function StateSelection({ onSelect }) {
   const [selectedState, setSelectedState] = useState('');
+  const { startTask, active } = useGuidedMode();
 
   const states = [
     'Andaman and Nicobar Islands', 'Andhra Pradesh', 'Arunachal Pradesh', 'Assam', 
@@ -39,7 +41,7 @@ export default function StateSelection({ onSelect }) {
                 {states.map(s => <option key={s} value={s}>{s}</option>)}
               </select>
             </div>
-            <button type="submit" className="button" disabled={!selectedState}>
+            <button type="submit" id="state-proceed-btn" className="button" disabled={!selectedState}>
               Proceed <ArrowRight size={18} />
             </button>
           </form>

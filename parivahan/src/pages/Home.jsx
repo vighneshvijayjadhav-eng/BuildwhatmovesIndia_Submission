@@ -1,21 +1,22 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, MagnifyingGlass, Student, IdentificationCard, FileText, Compass, Users, MapPin, Download, CheckSquareOffset, Buildings, ClockCounterClockwise, CreditCard, VideoCamera, MonitorPlay, Timer, Info, CheckCircle, Warning, Clock } from '@phosphor-icons/react';
+import { MagnifyingGlass, Student, IdentificationCard, FileText, Compass, Users, MapPin, Download, CheckSquareOffset, Buildings, ClockCounterClockwise, CreditCard, VideoCamera, MonitorPlay, Timer, Info, CheckCircle, Warning, Clock } from '@phosphor-icons/react';
 import StateSelection from '../features/services/StateSelection.jsx';
 import { useApplication } from '../app/providers/ApplicationProvider.jsx';
 import { useGuidedMode } from '../features/guided-mode/GuidedModeProvider.jsx';
-import mockDl from '../assets/images/mock-dl.jpg';
 import stateBanner from '../assets/images/state-banner.jpg';
+
 
 export default function Home() {
   const navigate = useNavigate();
   const { app, startRenewal, updateApp } = useApplication();
-  const { openPanel } = useGuidedMode();
-  const [activeState, setActiveState] = useState(app.state || '');
+  const { openPanel, startTask } = useGuidedMode();
+  const [showStateSelection, setShowStateSelection] = useState(!sessionStorage.getItem('visited'));
   const [searchQuery, setSearchQuery] = useState('');
 
   const handleStateSelect = (state) => {
-    setActiveState(state);
+    sessionStorage.setItem('visited', 'true');
+    setShowStateSelection(false);
     updateApp({ state });
   };
 
@@ -35,7 +36,7 @@ export default function Home() {
       description: 'Renewals, replacements, and updates',
       services: [
         { id: 'dl-services', title: 'DL Services (Replace/Others)', icon: FileText, route: '/services/dl-master' },
-        { id: 'renew', title: 'Apply for DL Renewal', icon: ClockCounterClockwise, route: '/auth/ekyc?service=renew', action: () => { navigate('/auth/ekyc?service=renew'); }, tag: 'Guided Demo' },
+        { id: 'renew', title: 'Apply for DL Renewal', icon: ClockCounterClockwise, route: '/auth/ekyc?service=renew', action: () => { startTask('renew-licence'); navigate('/renew'); }, tag: 'Guided Demo' },
         { id: 'duplicate', title: 'Apply for Duplicate DL', icon: FileText, route: '/services/duplicate' },
         { id: 'address', title: 'Apply for Change of Address', icon: Buildings, route: '/services/address' },
         { id: 'name', title: 'Name Correction', icon: IdentificationCard, route: '/services/name' },
@@ -79,7 +80,7 @@ export default function Home() {
     }
   ];
 
-  if (!activeState) {
+  if (showStateSelection) {
     return <StateSelection onSelect={handleStateSelect} />;
   }
 
@@ -95,7 +96,7 @@ export default function Home() {
         <div className="shell">
           <div className="search-hero-content">
             <h1>Welcome to Pariwahan Saathi</h1>
-            <p>The Official Mock Portal of the Ministry of Road Transport & Highways. <strong>{activeState}</strong> <button className="text-link-quiet" onClick={() => setActiveState('')}>(Change State)</button></p>
+            <p>The Official Mock Portal of the Ministry of Road Transport & Highways. <strong>{app.state}</strong> <button className="text-link-quiet" onClick={() => setShowStateSelection(true)}>(Change State)</button></p>
             <div className="main-search-bar">
               <MagnifyingGlass size={24} weight="bold" />
               <input 
@@ -118,7 +119,8 @@ export default function Home() {
                 const Icon = srv.icon;
                 return (
                   <button 
-                    key={srv.id} 
+                    key={srv.id}
+                    id={`service-${srv.id}`}
                     className={`dashboard-card ${srv.tag ? 'highlight-card' : ''}`}
                     onClick={srv.action || (() => navigate(srv.route))}
                   >
@@ -143,7 +145,8 @@ export default function Home() {
                     const Icon = srv.icon;
                     return (
                       <button 
-                        key={srv.id} 
+                        key={srv.id}
+                        id={`service-${srv.id}`}
                         className={`dashboard-card ${srv.tag ? 'highlight-card' : ''}`}
                         onClick={srv.action || (() => navigate(srv.route))}
                       >
@@ -160,23 +163,7 @@ export default function Home() {
         )}
       </section>
       
-      <section className="home-content shell">
-        <div className="service-feature">
-          <div>
-            <h2>Try the New Guided Mode</h2>
-            <p>Our intelligent assistant is available on the highlighted demo forms. It dynamically responds to your inputs and safely guides you without blurring the screen.</p>
-            <button className="text-link" onClick={() => navigate('/auth/ekyc?service=ll')}>
-              Start Learner Licence Demo <ArrowRight size={17} />
-            </button>
-          </div>
-          <div className="guide-explainer">
-            <img src={mockDl} alt="Mock Driving Licence" style={{ width: '100%', borderRadius: '12px', boxShadow: '0 8px 24px rgba(0,0,0,0.15)', marginBottom: '16px' }} />
-            <Compass size={32} weight="duotone" />
-            <strong>Dynamic, Non-intrusive</strong>
-            <span>Reacts as you type, perfectly highlighting the next field you need.</span>
-          </div>
-        </div>
-      </section>
+
 
       <section className="shell" style={{ marginTop: '40px' }}>
         <img src={stateBanner} alt="Indian Highway Infrastructure" style={{ width: '100%', height: '300px', objectFit: 'cover', borderRadius: '16px', boxShadow: '0 12px 32px rgba(0,0,0,0.1)' }} />
